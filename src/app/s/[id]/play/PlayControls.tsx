@@ -125,10 +125,9 @@ export function GenerateRoundButton({
           ) : !roundsValid ? (
             t("play.rounds.invalid")
           ) : whistLength ? (
-            t("play.rounds.whist", {
-              games: plan.gamesEach,
-              byes: rounds - plan.gamesEach,
-            })
+            rounds > plan.gamesEach
+              ? t("play.rounds.whist", { games: plan.gamesEach, byes: rounds - plan.gamesEach })
+              : t("play.rounds.whistNoBye", { games: plan.gamesEach })
           ) : uneven ? (
             <>
               {t("play.rounds.uneven", {

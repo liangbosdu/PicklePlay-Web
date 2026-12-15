@@ -216,6 +216,7 @@ export const zhHans: Dict = {
   "play.rounds.uneven": "{rounds} 轮无法在 {players} 人之间平均分配 —— 有人打 {high} 场，其余打 {low} 场。",
   "play.rounds.unevenFix": " 改成 {suggested} 轮就人人相同。",
   "play.rounds.whist": "每人 {games} 场，轮空 {byes} 次 —— 每两人搭档一次、交手两次。",
+  "play.rounds.whistNoBye": "每人 {games} 场 —— 每两人搭档一次、交手两次。",
   "play.rounds.invalid": "请输入 1 到 20 之间的轮数。",
   "play.end": "结束活动",
   "play.endConfirm": "确认结束",

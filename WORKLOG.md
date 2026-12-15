@@ -25,8 +25,13 @@ claude/opponent-balanced-rr, local only, not pushed or released.
 - Assumptions (Alec away, to review): rating- and gender-blind like the
   regular round robin; listed second in the picker; no release note or
   version bump yet; enum value `opponent`.
-- Checks: 535 tests pass (48 new), typecheck, lint, build. Not yet run:
-  migration on pickleplay_dev and a browser pass (no .env.local here).
+- Checks: 535 tests pass (48 new), typecheck, lint, build. 2026-12-15:
+  migrations 0000–0021 applied to a fresh pickleplay_dev (Alec's own Neon
+  project, not the shared one); browser pass as dev_ana: the format shows in
+  the picker and on the session page, the round box suggests 7 for 8 players
+  on 2 courts, and Create all matches stored 7 rounds / 14 matches where all
+  28 pairs partnered once and faced each other twice. The hint drops
+  "sitting out 0" when nobody rests (play.rounds.whistNoBye).
 
 ## MIT license — Claude, 2026-12-08
 

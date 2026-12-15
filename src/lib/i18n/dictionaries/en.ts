@@ -232,6 +232,7 @@ export const en = {
     "{rounds} rounds doesn't divide evenly across {players} players — {high} games for some, {low} for the rest.",
   "play.rounds.unevenFix": " Use {suggested} to give everyone the same.",
   "play.rounds.whist": "{games} games each, sitting out {byes} — everyone partners each other once and faces each other twice.",
+  "play.rounds.whistNoBye": "{games} games each — everyone partners each other once and faces each other twice.",
   "play.rounds.invalid": "Enter a number of rounds between 1 and 20.",
   "play.end": "End session",
   "play.endConfirm": "End it",

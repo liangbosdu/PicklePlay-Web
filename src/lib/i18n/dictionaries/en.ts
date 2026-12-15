@@ -117,6 +117,7 @@ export const en = {
 
   // --- formats ------------------------------------------------------------
   "format.regular": "Regular round robin — partner with everyone once",
+  "format.opponent": "Opponent balanced round robin — partner everyone once, face everyone twice",
   "format.balanced": "Balanced round robin — even team ratings",
   "format.fixed": "Fixed partners",
   "format.gender": "Gender balanced — never two men against two women",
@@ -125,6 +126,7 @@ export const en = {
   "format.manual": "Manual",
   "format.king": "King of the court",
   "format.short.regular": "Regular round robin",
+  "format.short.opponent": "Opponent balanced round robin",
   "format.short.balanced": "Balanced round robin",
   "format.short.fixed": "Fixed partners",
   "format.short.gender": "Gender balanced",
@@ -229,6 +231,7 @@ export const en = {
   "play.rounds.uneven":
     "{rounds} rounds doesn't divide evenly across {players} players — {high} games for some, {low} for the rest.",
   "play.rounds.unevenFix": " Use {suggested} to give everyone the same.",
+  "play.rounds.whist": "{games} games each, sitting out {byes} — everyone partners each other once and faces each other twice.",
   "play.rounds.invalid": "Enter a number of rounds between 1 and 20.",
   "play.end": "End session",
   "play.endConfirm": "End it",
@@ -303,6 +306,7 @@ export const en = {
   "form.started": "This session has started.",
   "form.startedHint": "Details lock once play begins, so the schedule always matches the session it was built from. To change them, use Back to setup on the play console — it works while no game has a score.",
   "form.desc.regular": "Partner with everyone once before anyone repeats. Two men face two women only when the rotation can't avoid it.",
+  "form.desc.opponent": "Partner everyone once and face everyone exactly twice. Exact with 4, 5, 8, 9, 12, 13, 16 or 17 players when the courts fit it in 20 rounds; with other counts, opponents are spread as evenly as possible.",
   "form.desc.balanced": "Teams matched so both sides average a similar rating.",
   "form.desc.fixed": "Pairs stay together all night; opponents rotate.",
   "form.desc.gender": "Never two men against two women, and teams kept close in rating. Partners still rotate as widely as the draw allows.",

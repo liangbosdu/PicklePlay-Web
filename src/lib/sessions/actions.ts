@@ -22,7 +22,7 @@ import { loadCopySource } from "./copy-source";
 const str = (fd: FormData, key: string) => String(fd.get(key) ?? "").trim();
 const num = (fd: FormData, key: string) => Number(str(fd, key));
 
-const FORMATS = ["regular", "balanced", "gender", "fixed", "custom", "mlp", "swiss"] as const;
+const FORMATS = ["regular", "opponent", "balanced", "gender", "fixed", "custom", "mlp", "swiss"] as const;
 type Format = (typeof FORMATS)[number];
 
 /** Server-side caps; the form mirrors these but is not what enforces them. */

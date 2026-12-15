@@ -401,10 +401,11 @@ applied capped at 60% (§3.6); left blank, the rating goes back to provisional.
 
 ## 4. Match formats and the generators
 
-Seven formats offered: **regular**, **balanced**, **gender**, **fixed**,
-**Swiss**, **Mini MLP**, **custom** — in that order in the picker (v1.8 moved
-Mini MLP above custom; v1.9 added Swiss above Mini MLP). Mini MLP uses the
-dedicated team model in §16; Swiss is §4.8.
+Eight formats offered: **regular**, **opponent balanced**, **balanced**,
+**gender**, **fixed**, **Swiss**, **Mini MLP**, **custom** — in that order in
+the picker (v1.8 moved Mini MLP above custom; v1.9 added Swiss above Mini MLP;
+opponent balanced, §4.9, sits under regular). Mini MLP uses the dedicated team
+model in §16; Swiss is §4.8.
 (`king`, `social`, `manual` exist in the enum for old rows; don't offer them.)
 
 Common shape: a round holds one match per court in use;
@@ -720,6 +721,34 @@ together, 0–1 together), a pair that moved groups marked "moved across from
 Swiss games rate exactly like any other game; the format adds no rating rule.
 
 ---
+
+### 4.9 Opponent balanced round robin — partner once, face twice (unreleased)
+
+Enum value `opponent` (migration 0021). Goal: every pair partners exactly once
+and faces each other exactly twice. That is a *whist tournament*; it exists
+exactly when players ≡ 0 or 1 (mod 4), because C(n,2) partnerships must be
+even (two per game), and then 4·C(n,2)/2 opponent slots give exactly two per
+pair. Pure planner: `src/lib/matchmaking/opponent.ts`.
+
+- **Exact design.** One base round per n (4, 5, 8, 9, 12, 13, 16, 17, 20, 21,
+  24), developed by a group: Z_q (q = n, or q = n − 1 plus a fixed player for
+  n ≡ 0 mod 4), or Z_3 × Z_3 for nine (no cyclic design over Z_9). n − 1 games
+  each. Seats are relabelled at random and rounds shuffled each draw.
+- **Fewer courts than a design round needs** (12 on 2, 13 on 2, 16 on 3):
+  lcm(m, c)/m design rounds are cut as a block into rounds of c games by a
+  small exact search; at most the last round is short. Counts stay exact.
+- **Suggested length** (`planOpponentRounds`): ceil(games / courts) when the
+  design exists and fits the 20-round cap; else the regular round robin's
+  suggestion. The hint says "{n−1} games each, sitting out {k} — everyone
+  partners each other once and faces each other twice".
+- **Otherwise** (other counts, other lengths, past the cap): simulated
+  annealing over the whole night, with strict priorities: even games per
+  player, then partnerships as even as possible (nobody twice while a pair has
+  none), then opponent counts as even as possible, then fewest back-to-back
+  rests. Moves: swap two seats in a round; swap two whole teams between games;
+  trade a game and a rest between two players across two rounds.
+- Rating- and gender-blind. Only from a clean slate; rounds added later, or a
+  rebuild after scored rounds, use the regular round robin's generator.
 
 ## 5. Session lifecycle
 

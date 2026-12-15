@@ -21,6 +21,7 @@ import {
 } from "./generator";
 import { fixedRound } from "./fixed";
 import { countViolations } from "./gender";
+import { planOpponentBalanced } from "./opponent";
 import { planFixedPartnerRounds, planPerfectSchedule } from "./schedule";
 
 const GENERATOR_FORMATS: Format[] = [
@@ -33,8 +34,14 @@ const GENERATOR_FORMATS: Format[] = [
   "manual",
 ];
 
-/** "king" was never implemented; fall back to balanced rather than lying. */
+/**
+ * "king" was never implemented; fall back to balanced rather than lying.
+ * The opponent balanced round robin plans whole sessions itself; a round added
+ * on top of one is drawn like a regular round robin's, which reads the same
+ * partner and opponent history.
+ */
 export function toGeneratorFormat(format: string): Format {
+  if (format === "opponent") return "regular";
   return GENERATOR_FORMATS.includes(format as Format) ? (format as Format) : "balanced";
 }
 
@@ -201,6 +208,31 @@ export async function createAllRounds(
         );
         return { rounds: rows.length, perfect: true, genderViolations: 0 };
       }
+    }
+  }
+
+  /*
+   * The opponent balanced round robin solves the whole session in one go:
+   * partner everyone once and face everyone twice where the player count and
+   * round count allow it, the most even draw it can find where they don't.
+   * Rating- and gender-blind, like the regular round robin. Only from a clean
+   * slate, for the same reason as below; later rounds come from the generator.
+   */
+  if (session.format === "opponent" && existing.length === 0) {
+    const planned = planOpponentBalanced(attending.length, session.courtCount, roundCount);
+    if (planned && planned.rounds.length > 0) {
+      await insertRounds(
+        sessionId,
+        planned.rounds.map((round) =>
+          round.map(([a1, a2, b1, b2]) => [
+            attending[a1].id,
+            attending[a2].id,
+            attending[b1].id,
+            attending[b2].id,
+          ] as [string, string, string, string]),
+        ),
+      );
+      return { rounds: planned.rounds.length, perfect: planned.exact, genderViolations: 0 };
     }
   }
 

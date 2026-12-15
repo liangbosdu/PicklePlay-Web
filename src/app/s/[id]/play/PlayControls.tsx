@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useT } from "@/lib/i18n/client";
 import {
   planCasualRounds,
+  planOpponentRounds,
   planRegularRounds,
   seatsFor,
   splitsEvenly,
@@ -56,7 +57,16 @@ export function GenerateRoundButton({
   // A round robin has an exact right length; other formats get a rule of
   // thumb. Either way the organizer can override it.
   const seats = seatsFor(attendingCount, courtCount);
-  const plan = format === "regular" ? planRegularRounds(attendingCount, courtCount) : null;
+  const plan =
+    format === "regular"
+      ? planRegularRounds(attendingCount, courtCount)
+      : format === "opponent"
+        ? planOpponentRounds(attendingCount, courtCount)
+        : null;
+  // The full opponent-balanced design: everyone plays n − 1 games, even when
+  // the courts leave the last round short, so the usual even-split arithmetic
+  // (which assumes every round full) doesn't apply.
+  const whist = plan !== null && "exact" in plan && plan.exact;
   const suggested = plan?.rounds ?? planCasualRounds(attendingCount, courtCount);
 
   // Text, not a number: coercing every keystroke made the box impossible to
@@ -69,8 +79,9 @@ export function GenerateRoundButton({
   const byesEach = gamesEach === null ? 0 : rounds - gamesEach;
   // Flag this before the night rather than after. An uneven split is
   // arithmetic — no amount of clever scheduling rescues it.
+  const whistLength = whist && rounds === plan.rounds;
   const uneven =
-    roundsValid && seats > 0 && !splitsEvenly(attendingCount, courtCount, rounds);
+    !whistLength && roundsValid && seats > 0 && !splitsEvenly(attendingCount, courtCount, rounds);
 
   if (tooFew) {
     return (
@@ -113,6 +124,11 @@ export function GenerateRoundButton({
             t("play.partnersNeedTwo")
           ) : !roundsValid ? (
             t("play.rounds.invalid")
+          ) : whistLength ? (
+            t("play.rounds.whist", {
+              games: plan.gamesEach,
+              byes: rounds - plan.gamesEach,
+            })
           ) : uneven ? (
             <>
               {t("play.rounds.uneven", {
@@ -229,7 +245,9 @@ export function RebuildMatchupsButton({
   const plan =
     format === "regular" || format === "gender"
       ? planRegularRounds(attendingCount, courtCount)
-      : null;
+      : format === "opponent"
+        ? planOpponentRounds(attendingCount, courtCount)
+        : null;
   const suggested = plan?.rounds ?? planCasualRounds(attendingCount, courtCount);
 
   const [roundsText, setRoundsText] = useState(String(suggested));

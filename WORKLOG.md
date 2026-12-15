@@ -1,5 +1,33 @@
 # Shared work log
 
+## Opponent balanced round robin (unreleased) — Claude, 2026-12-14
+
+Request (Alec): a new format, "Opponent balanced round robin": every pair
+partners once and opposes twice whenever the player count allows it (e.g. 4,
+8, 9); otherwise balance how often each pair faces each other. Branch
+claude/opponent-balanced-rr, local only, not pushed or released.
+
+- Math: the design is a whist tournament, possible exactly for n ≡ 0 or 1
+  (mod 4). Alec agreed to stay within the 20-round cap, so the exact design is
+  used when it fits: 4–5 on any courts, 8–9 on 1+ courts, 12–13 on 2+, 16 on
+  3+, 17 on 4. Beyond that the fallback balances.
+- Base rounds for 4–24 players found by exhaustive search (cyclic, plus
+  Z_3 × Z_3 for nine) and embedded in matchmaking/opponent.ts.
+- Fallback: annealing with priorities games > partners > opponents > back-to-
+  back rests. Measured: 11 players / 2 courts / 11 rounds gives no repeat
+  partner and every pair faces 1–2 times; 10/2/10 and 14/3/14 opponents
+  within 1–3. Takes ~0.2–1.3 s per draw, once per session.
+- Files: matchmaking/opponent.ts (+ test), plan.ts planOpponentRounds,
+  service.ts (createAllRounds branch; extra rounds use the regular
+  generator), schema enum + drizzle/0021_oval_genesis.sql, format lists in
+  sessions/actions.ts, edit-actions.ts, copy.ts, SessionForm, EditForm,
+  PlayControls hint, strings in three languages, PORT §4.9, PROJECT.
+- Assumptions (Alec away, to review): rating- and gender-blind like the
+  regular round robin; listed second in the picker; no release note or
+  version bump yet; enum value `opponent`.
+- Checks: 535 tests pass (48 new), typecheck, lint, build. Not yet run:
+  migration on pickleplay_dev and a browser pass (no .env.local here).
+
 ## MIT license — Claude, 2026-12-08
 
 Owner request: the repo is already public; license it so people can reuse it.

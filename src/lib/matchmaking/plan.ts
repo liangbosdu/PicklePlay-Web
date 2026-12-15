@@ -20,6 +20,7 @@
  * C(9,2). Ask for 8 rounds instead and condition 1 fails — 64 slots over 9
  * players — so one player necessarily plays 8 while the other eight play 7.
  */
+import { whistRoundCount } from "./opponent";
 
 export interface RoundPlan {
   rounds: number;
@@ -92,4 +93,23 @@ export function planCasualRounds(playerCount: number, courtCount: number): numbe
   const seats = seatsFor(playerCount, courtCount);
   if (seats === 0) return 3;
   return Math.max(3, Math.min(12, Math.round((playerCount / seats) * 6)));
+}
+
+/**
+ * The round count an opponent balanced round robin wants.
+ *
+ * Where the full "partner once, face twice" design exists and fits under the
+ * round cap, that length, flagged `exact`. Otherwise the regular round robin's
+ * answer, which the planner then balances as well as it can.
+ */
+export function planOpponentRounds(
+  playerCount: number,
+  courtCount: number,
+): (RoundPlan & { exact: boolean }) | null {
+  const exact = whistRoundCount(playerCount, courtCount);
+  if (exact !== null && exact <= MAX_ROUNDS) {
+    return { rounds: exact, gamesEach: playerCount - 1, fullCoverage: true, exact: true };
+  }
+  const regular = planRegularRounds(playerCount, courtCount);
+  return regular ? { ...regular, exact: false } : null;
 }

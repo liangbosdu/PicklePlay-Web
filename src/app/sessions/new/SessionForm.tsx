@@ -12,7 +12,7 @@ import PlayerSearch from "@/components/PlayerSearch";
 import { matchPlayers } from "@/lib/players/search";
 
 /** Keys only — the labels and descriptions come from the dictionary. */
-const FORMAT_KEYS = ["regular", "balanced", "gender", "fixed", "swiss", "mlp", "custom"] as const;
+const FORMAT_KEYS = ["regular", "opponent", "balanced", "gender", "fixed", "swiss", "mlp", "custom"] as const;
 
 import { maxCourtsFor, PLAYERS_PER_COURT } from "@/lib/sessions/limits";
 

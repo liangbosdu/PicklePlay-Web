@@ -68,6 +68,7 @@ export const formatEnum = pgEnum("session_format", [
   "gender",
   "mlp",
   "swiss",
+  "opponent",
 ]);
 
 // ---------------------------------------------------------------------------

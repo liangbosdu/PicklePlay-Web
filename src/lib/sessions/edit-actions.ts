@@ -17,7 +17,7 @@ import { validSwissConfig } from "@/lib/swiss/engine";
 const str = (fd: FormData, key: string) => String(fd.get(key) ?? "").trim();
 
 import { maxCourtsFor, PLAYERS_PER_COURT } from "./limits";
-const FORMATS = ["regular", "balanced", "gender", "fixed", "custom", "mlp", "swiss"] as const;
+const FORMATS = ["regular", "opponent", "balanced", "gender", "fixed", "custom", "mlp", "swiss"] as const;
 type Format = (typeof FORMATS)[number];
 
 /**
